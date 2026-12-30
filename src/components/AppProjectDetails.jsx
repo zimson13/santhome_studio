@@ -1,84 +1,47 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { Container, Row, Col, Button, Image } from 'react-bootstrap';
-import { client, urlFor } from '../sanity';
-import AppNotFound from './AppNotFound';
+import { useCallback, useLayoutEffect } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { fetchProject } from '../sanity'
+import { portfolioUrl } from '../portfolio'
+import useSanity from '../useSanity'
+import AppNotFound from './AppNotFound'
+import ProjectImage from './ProjectImage'
+import Arrow from './Arrow'
 
-function AppProjectDetails() {
-  // Pobieramy ID projektu z paska adresu URL
-  const { id } = useParams();
-  const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    setLoading(true);
-    setProject(null);
-    client.fetch(`*[_type == "project" && _id == $id][0]`, { id })
-      .then((data) => {
-        setProject(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error(err);
-        setLoading(false);
-      });
-  }, [id]);
-
-  // Ekran ładowania, dopóki dane nie przyjdą z Sanity
-  if (loading) {
-  return (
-    <Container className="py-5 text-center my-5">
-      <h4 className="text-muted">Ładowanie projektu...</h4>
-    </Container>
-  );
-}
-if (!project) {
-  return <AppNotFound />;
+export default function AppProjectDetails() {
+  const { id } = useParams()
+  return <ProjectDetails key={id} id={id} />
 }
 
+function ProjectDetails({ id }) {
+  const { state } = useLocation()
+  const load = useCallback(signal => fetchProject(id, signal), [id])
+  const { data: project, error, loading, retry } = useSanity(load)
+  const back = portfolioUrl(state?.category, state?.page)
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    document.getElementById('main').focus({ preventScroll: true })
+  }, [])
+
+  if (!loading && !error && !project) return <AppNotFound />
   return (
-    <section className="py-5 my-5">
-      <Container>
-        
-        {/* Przycisk powrotu do strony głównej */}
-        <Link to="/">
-          <Button variant="outline-secondary" className="mb-5 rounded-pill px-4">
-            &larr; Wróć do portfolio
-          </Button>
-        </Link>
-
-        <Row className="g-5 align-items-center">
-          
-          {/* LEWA STRONA: Zdjęcie */}
-          <Col lg={6}>
-            {project.mainImage && (
-              <Image 
-                src={urlFor(project.mainImage).width(800).url()} 
-                alt={project.title} 
-                fluid 
-                className="rounded-4 shadow-sm w-100"
-                style={{ maxHeight: '600px', objectFit: 'cover' }}
-              />
-            )}
-          </Col>
-
-          {/* PRAWA STRONA: Opis */}
-          <Col lg={6}>
-            <div className="mb-2 text-primary fw-medium text-uppercase tracking-wider">
-              {project.category}
-            </div>
-            <h1 className="display-5 fw-bold mb-4">{project.title}</h1>
-            <p className="lead text-muted lh-lg mb-4">
-              {project.description}
-            </p>
-            
-          </Col>
-
-        </Row>
-      </Container>
+    <section className="wrap block detail">
+      <Link to={back} className="back"><Arrow direction="left" /> Wróć do portfolio</Link>
+      {loading ? <p className="notice" role="status">Ładowanie projektu…</p> : error ? (
+        <div className="notice" role="alert">
+          <p>Nie udało się pobrać projektu.</p>
+          <button className="button" onClick={retry}>Spróbuj ponownie</button>
+        </div>
+      ) : (
+        <article>
+          <title>{project.title + ' – Santhome Studio'}</title>
+          <ProjectImage project={project} />
+          <div>
+            <div className="eyebrow">{project.category}</div>
+            <h1>{project.title}</h1>
+            <p>{project.description}</p>
+          </div>
+        </article>
+      )}
     </section>
-  );
+  )
 }
-
-export default AppProjectDetails;

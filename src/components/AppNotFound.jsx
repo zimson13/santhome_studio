@@ -1,24 +1,16 @@
-import React from 'react';
-import { Container, Button } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
+import { useLayoutEffect } from 'react'
+import { Link } from 'react-router-dom'
 
-function AppNotFound() {
+export default function AppNotFound() {
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
   return (
-    <section className="py-5 my-5">
-      <Container className="text-center py-5">
-        <h1 className="display-1 fw-bold text-primary">404</h1>
-        <h2 className="fw-bold mb-3">Nie znaleziono strony</h2>
-        <p className="text-muted fs-5 mb-4">
-          Strona, której szukasz, nie istnieje lub została przeniesiona.
-        </p>
-        <Link to="/">
-          <Button variant="primary" size="lg" className="rounded-pill px-4">
-            Wróć na stronę główną
-          </Button>
-        </Link>
-      </Container>
+    <section className="wrap block notice">
+      <h1>404</h1>
+      <h2>Nie znaleziono strony</h2>
+      <p>Strona, której szukasz, nie istnieje lub została przeniesiona.</p>
+      <Link to="/" className="button">Wróć na stronę główną</Link>
     </section>
-  );
+  )
 }
-
-export default AppNotFound;

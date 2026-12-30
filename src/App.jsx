@@ -1,48 +1,68 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import AppHeader from './components/AppHeader';
-import AppHero from './components/AppHero';
-import AppProjects from './components/AppProjects';
-import AppTeam from './components/AppTeam';
-import AppTestimonials from './components/AppTestimonials';
-import AppContact from './components/AppContact';
-import AppFooter from './components/AppFooter';
-import AppProjectDetails from './components/AppProjectDetails'; // Import nowej podstrony
-import AppNotFound from './components/AppNotFound'; // Import komponentu 404
+import { useLayoutEffect, useRef } from 'react'
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
+import AppHeader from './components/AppHeader'
+import AppHero from './components/AppHero'
+import AppProjects from './components/AppProjects'
+import AppTeam from './components/AppTeam'
+import AppTestimonials from './components/AppTestimonials'
+import AppContact from './components/AppContact'
+import AppFooter from './components/AppFooter'
+import AppProjectDetails from './components/AppProjectDetails'
+import AppNotFound from './components/AppNotFound'
+import useSanity from './useSanity'
+import { fetchProjects } from './sanity'
 
-// Wydzielamy stronę główną (Landing Page) do osobnego komponentu wewnątrz
 function HomePage() {
+  const projects = useSanity(fetchProjects)
+  const location = useLocation()
+  const navigation = useNavigationType()
+
+  const id = location.hash.slice(1) || 'home'
+  const belowGallery = ['team', 'testimonials', 'contact'].includes(id)
+  const layoutReady = !belowGallery || !projects.loading
+  const lastLocation = useRef(null)
+
+  useLayoutEffect(() => {
+    const target = document.getElementById(belowGallery || id === 'portfolio' ? id : 'home')
+    // Przy wolnym połączeniu pozwól od razu przejść do kontaktu.
+    // Skoryguj położenie tylko wtedy, gdy użytkownik pozostał w sekcji.
+    if (lastLocation.current === location) {
+      if (layoutReady && document.activeElement === target) {
+        target.scrollIntoView({ behavior: 'instant' })
+      }
+      return
+    }
+    lastLocation.current = location
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ behavior: navigation === 'POP' ? 'instant' : 'auto' })
+  }, [location, navigation, id, belowGallery, layoutReady])
+
   return (
     <>
       <AppHero />
-      <AppProjects />
+      <AppProjects projects={projects} />
       <AppTeam />
       <AppTestimonials />
       <AppContact />
     </>
-  );
+  )
 }
 
 function App() {
   return (
-    // HashRouter jest wymagany, aby routing działał poprawnie na GitHub Pages
     <BrowserRouter>
-      {/* Header i Footer są poza Routes - będą widoczne na każdej podstronie */}
+      <a href="#main" className="skip">Przejdź do treści</a>
       <AppHeader />
-      
-      <Routes>
-        {/* Ścieżka podstawowa - ładuje całą stronę główną */}
-        <Route path="/" element={<HomePage />} />
-        
-        {/* Ścieżka podstrony - ładuje tylko szczegóły projektu. 
-            Zmienna :id wyłapie unikalny kod projektu z Sanity */}
-        <Route path="/project/:id" element={<AppProjectDetails />} />
-        <Route path="*" element={<AppNotFound />} />
-      </Routes>
-
+      <main id="main" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/project/:id" element={<AppProjectDetails />} />
+          <Route path="*" element={<AppNotFound />} />
+        </Routes>
+      </main>
       <AppFooter />
     </BrowserRouter>
-  );
+  )
 }
 
-export default App;
+export default App

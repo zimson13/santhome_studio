@@ -1,5 +1,3 @@
-import React from 'react';
-
 function PalettePreview() {
   const textColor = '#1A1A1A'; // Ciemny grafit, o którym wspominałem
 

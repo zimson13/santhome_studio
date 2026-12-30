@@ -1,73 +1,66 @@
-import React from 'react';
-import { useLocation, useNavigate, Link } from 'react-router-dom';
-import { Carousel, Button } from 'react-bootstrap';
+import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import house from '../assets/dom.webp'
+import houseMobile from '../assets/dom-mobile.webp'
+import interior from '../assets/salon.webp'
+import interiorMobile from '../assets/salon-mobile.webp'
+import Arrow from './Arrow'
+import SliderControls from './SliderControls'
 
-function Hero() {
-  
-  const imageStyle = {
-    height: '75vh',
-    objectFit: 'cover',
-    width: '100%',
-    filter: 'brightness(70%)'
-  };
+const slides = [
+  {
+    image: house, mobile: houseMobile, alt: 'Wizualizacja nowoczesnej willi wśród sosen',
+    title: 'Przestrzeń,', emphasis: 'która oddycha.',
+    text: 'Tworzymy architekturę w harmonii z naturą. Odkryj nasze najnowsze projekty domów jednorodzinnych.',
+    link: '/#portfolio', button: 'Zobacz portfolio',
+  },
+  {
+    image: interior, mobile: interiorMobile, alt: 'Wizualizacja jasnego salonu z widokiem na las',
+    title: 'Wnętrza', emphasis: 'pełne światła.',
+    text: 'Skandynawski minimalizm spotyka się z funkcjonalnością. Zobacz, jak projektujemy przestrzenie do życia.',
+    link: '/#team', button: 'Poznaj nasz zespół',
+  },
+]
 
-  const location = useLocation();
-  const navigate = useNavigate();
+export default function Hero() {
+  const [index, setIndex] = useState(0)
+  const start = useRef(null)
+  const current = slides[index]
 
-  const scrollToSection = (sectionId) => {
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    } else {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+  function swipe(event) {
+    if (!start.current) return
+    const { clientX, clientY } = event.changedTouches[0]
+    const dx = clientX - start.current.clientX
+    const dy = clientY - start.current.clientY
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 2) {
+      setIndex((index + slides.length + (dx > 0 ? -1 : 1)) % slides.length)
     }
-  };
+    start.current = null
+  }
 
   return (
-    <Carousel fade controls={false} indicators={true} className="mb-5" id='home'>
-      
-      
-      <Carousel.Item>
-        <img
-          className="d-block w-100"
-          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop"
-          alt="Nowoczesna willa z zewnątrz"
-          style={imageStyle}
-        />
-        <Carousel.Caption className="pb-5 mb-5 text-start w-75 mx-auto">
-          <h1 className="display-3 fw-bold text-white mb-3">Przestrzeń, która oddycha.</h1>
-          <p className="lead text-white-50 mb-4 fs-4">
-            Tworzymy architekturę w harmonii z naturą. Odkryj nasze najnowsze projekty domów jednorodzinnych.
-          </p>
-          <Button variant="primary" size="lg" className="px-5 py-3 rounded-0" onClick={() => scrollToSection('portfolio')}>
-            Zobacz portfolio
-          </Button>
-        </Carousel.Caption>
-      </Carousel.Item>
-
-      
-      <Carousel.Item>
-        <img
-          className="d-block w-100"
-          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1974&auto=format&fit=crop"
-          alt="Minimalistyczne wnętrze"
-          style={imageStyle}
-        />
-        <Carousel.Caption className="pb-5 mb-5 text-start w-75 mx-auto">
-          <h1 className="display-3 fw-bold text-white mb-3">Wnętrza pełne światła.</h1>
-          <p className="lead text-white-50 mb-4 fs-4">
-            Skandynawski minimalizm spotyka się z funkcjonalnością. Zobacz, jak projektujemy przestrzenie do życia.
-          </p>
-          <Button variant="light" size="lg" className="px-5 py-3 rounded-0" onClick={() => scrollToSection('team')}>
-            Poznaj nasz zespół
-          </Button>
-        </Carousel.Caption>
-      </Carousel.Item>
-
-    </Carousel>
-  );
+    <section id="home" tabIndex={-1} aria-label="Santhome Studio" className="hero"
+      onTouchStart={e => { start.current = e.touches.length === 1 ? e.touches[0] : null }}
+      onTouchEnd={swipe}>
+      {slides.map(({ image, mobile, alt }, i) => (
+        <picture key={image} className={i === index ? 'visible-slide' : ''} aria-hidden={i !== index}>
+          <source media="(max-width: 640px)" srcSet={mobile} />
+          <img src={image} fetchPriority={i === 0 ? 'high' : 'low'} alt={alt} />
+        </picture>
+      ))}
+      <div className="wrap hero-inner">
+        <div className="hero-copy">
+          <div className="eyebrow">Santhome Studio</div>
+          <div aria-live="polite" aria-atomic="true">
+            <div className="slide-text" key={index}>
+              <h1>{current.title} <em>{current.emphasis}</em></h1>
+              <p>{current.text}</p>
+              <Link className="button light" to={current.link}>{current.button} <Arrow /></Link>
+            </div>
+          </div>
+        </div>
+        <SliderControls labels={['Poprzedni slajd', 'Następny slajd']} index={index} length={slides.length} onChange={setIndex} />
+      </div>
+    </section>
+  )
 }
-
-export default Hero;
