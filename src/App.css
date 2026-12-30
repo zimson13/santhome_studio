@@ -159,20 +159,24 @@ blockquote { font: 500 clamp(26px, 2.2vw, 40px)/1.25 var(--serif); margin: 18px 
 #testimonials button:hover { color: white; background: var(--accent); border-color: var(--accent) }
 
 /* Kontakt i stopka */
-.contact-grid { display: grid; grid-template-columns: 4fr 5fr; gap: clamp(32px, 3.4vw, 58px) 8vw }
-.contact-intro { grid-column: 1 / -1 }
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 3.4vw, 58px) clamp(16px, 2vw, 32px);
+}
+.contact-intro, .contact-cards { grid-column: 1 / -1 }
 .contact-cards {
   display: grid;
-  gap: 16px;
-  margin-top: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: inherit;
 }
 .contact-card {
   background: var(--paper);
   border-top: 2px solid var(--accent);
-  padding: 18px clamp(20px, 2.2vw, 32px);
+  padding: clamp(20px, 2.2vw, 32px) clamp(16px, 2.2vw, 32px);
   overflow-wrap: anywhere;
 }
-.contact-card h3 { margin-bottom: 10px }
+.contact-card h3 { margin-bottom: 16px }
 .contact-card a, .contact-card p {
   display: flex;
   align-items: center;
@@ -193,6 +197,7 @@ blockquote { font: 500 clamp(26px, 2.2vw, 40px)/1.25 var(--serif); margin: 18px 
   fill: none;
 }
 .contact-card a:hover { color: var(--accent) }
+.contact-data { padding-top: clamp(24px, 3.5vw, 64px) }
 .contact-data > h3 { margin-bottom: 12px }
 .contact-data > a { color: var(--accent); font-weight: 600; overflow-wrap: anywhere }
 .contact-data address { margin-top: 16px; line-height: 1.7 }
@@ -249,6 +254,7 @@ address { font-style: normal }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .team-grid { column-gap: 24px }
   .detail article, .contact-grid, #testimonials { grid-template-columns: minmax(0, 1fr) }
+  .contact-data { padding-top: 0 }
   .contact-card a, .contact-card p { min-height: 42px }
   .quotes { grid-area: auto }
   .footer-grid { grid-template-columns: 1fr 1fr }
@@ -271,6 +277,7 @@ address { font-style: normal }
   .portfolio-heading { gap: 16px }
   .filters { font-size: .85rem; gap: 0 21px }
   .project-grid, .team-grid { grid-template-columns: minmax(0, 1fr); margin-top: 30px; gap: 32px }
+  .contact-cards { grid-template-columns: minmax(0, 1fr); gap: 16px }
   .initials { float: right; margin: 0 0 8px 10px; width: 54px; height: 54px; font-size: 28px }
   .team-grid article { padding-top: 22px }
   .footer-grid { padding-block: 44px; column-gap: 15px; grid-template-columns: 2fr 3fr }

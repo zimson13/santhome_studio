@@ -62,5 +62,5 @@ GitHub Pages udostępnia stronę w katalogu [santhome_studio](https://zimson13.g
 
 - Usunięto Annę Nowak ze wspólnej listy w `src/team.js`. W obu sekcjach pozostają Weronika Filus i Piotr Wiśniewski.
 - W sekcji „Poznaj nasz zespół” profile zajmują dwie równe kolumny. Do 640 px wyświetlają się jeden pod drugim.
-- W sekcji „Kontakt” karty są ułożone pionowo w lewej kolumnie pod danymi biura i mapą. Formularz znajduje się po prawej, a przy szerokości do 960 px pod kartami. Dane pozostałych osób i ustawienia formularza nie zmieniły się.
-- Sprawdzono lokalny układ w Edge na dziewięciu szerokościach od 320 do 1440 px. Obie kompilacje, lint i pięć testów projektu zakończyły się powodzeniem.
+- Karty Weroniki i Piotra w sekcji „Kontakt” są obok siebie nad „Napisz do nas” i formularzem. Na ekranach do 640 px karty układają się jedna pod drugą. Do 960 px formularz znajduje się pod danymi biura. Dane kontaktowe i ustawienia formularza pozostały bez zmian.
+- Sprawdzono lokalny układ w Edge na dwunastu szerokościach od 320 do 1440 px, w tym po obu stronach progów 640 i 960 px. Kompilacja GitHub Pages, lint i pięć testów projektu zakończyły się powodzeniem.
