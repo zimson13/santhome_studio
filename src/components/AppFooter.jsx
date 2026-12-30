@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Arrow from './Arrow'
+import StudioAddress from './StudioAddress'
 
 export default function Footer() {
   return (
@@ -20,11 +21,7 @@ export default function Footer() {
           </nav>
           <div>
             <h3>Znajdź nas</h3>
-            <address>
-              Santhome Studio Architektury<br />
-              ul. Przykładowa 12/34<br />
-              00-000 Warszawa
-            </address>
+            <StudioAddress />
           </div>
         </div>
         <div className="copyright">

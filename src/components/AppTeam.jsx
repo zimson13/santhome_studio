@@ -1,23 +1,4 @@
-const teamMembers = [
-  {
-    id: 1,
-    name: 'Jan Kowalski',
-    role: 'Główny Architekt',
-    description: 'Specjalizuje się w minimalistycznych formach, dbając o idealne proporcje i zrównoważony rozwój.',
-  },
-  {
-    id: 2,
-    name: 'Anna Nowak',
-    role: 'Architekt Wnętrz',
-    description: 'Łączy surowość betonu z ciepłem naturalnego drewna. Tworzy przestrzenie pełne światła.',
-  },
-  {
-    id: 3,
-    name: 'Piotr Wiśniewski',
-    role: 'Inżynier Krajobrazu',
-    description: 'Dba o to, by każdy zaprojektowany budynek idealnie wpisywał się w otaczającą go naturę.',
-  }
-];
+import { teamMembers } from '../team'
 
 export default function Team() {
   return (

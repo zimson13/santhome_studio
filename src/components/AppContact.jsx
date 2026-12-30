@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useHref } from 'react-router-dom'
 import Arrow from './Arrow'
-
-const teamContacts = [
-  { id: 1, name: 'Jan Kowalski', role: 'Główny Architekt', phone: '+48 111 222 333' },
-  { id: 2, name: 'Anna Nowak', role: 'Architekt Wnętrz', phone: '+48 444 555 666' },
-];
+import ContactCard from './ContactCard'
+import StudioAddress from './StudioAddress'
+import { officeEmail, teamMembers } from '../team'
 
 export default function Contact() {
   const returnUrl = new URL(useHref('/#contact'), window.location.href).href
@@ -37,17 +35,19 @@ export default function Contact() {
   return (
     <section id="contact" className="block" tabIndex={-1}>
       <div className="wrap contact-grid">
-        <div>
+        <div className="contact-intro">
           <h2>Kontakt</h2>
           <p>Porozmawiajmy o Twoim projekcie.</p>
-          <div className="contact-data">
-            <h3>Napisz do nas</h3>
-            <a href="mailto:biuro@santhomestudio.pl">biuro@santhomestudio.pl</a>
-            <h3>Zadzwoń</h3>
-            {teamContacts.map(person => (
-              <div key={person.id}>{person.name} <a href={'tel:' + person.phone.replace(/\s/g, '')}>{person.phone}</a></div>
-            ))}
-          </div>
+        </div>
+        <div className="contact-cards">
+          {teamMembers.map(person => (
+            <ContactCard key={person.id} person={person} officeEmail={officeEmail} />
+          ))}
+        </div>
+        <div className="contact-data">
+          <h3>Napisz do nas</h3>
+          <a href={'mailto:' + officeEmail}>{officeEmail}</a>
+          <StudioAddress />
           {showMap ? (
             <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1269.829591729662!2d21.74490841910884!3d49.63467422709972!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1spl!2spl!4v1783538002561!5m2!1spl!2spl"
               allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" title="Lokalizacja biura" />
