@@ -57,3 +57,10 @@ GitHub Pages udostępnia stronę w katalogu [santhome_studio](https://zimson13.g
 - Aby obejrzeć tę wersję lokalnie, zatrzymaj poprzedni serwer na porcie 5173, uruchom `npm run build:pages` oraz `npm run preview:pages` i otwórz [podgląd Pages](http://localhost:5173/santhome_studio/).
 - Dla GitHub Pages trasy projektów mają postać `/santhome_studio/#/project/…`. Odświeżenie otwiera plik główny aplikacji. Logo, ikona i powrót z formularza korzystają z właściwego katalogu. GitHub Pages nie korzysta z apache'owego pliku `.htaccess`.
 - `npm run build` nadal przygotowuje `dist` dla głównego katalogu własnej domeny z adresami `/project/…`.
+
+## Zespół i kontakt — dwie osoby
+
+- Usunięto Annę Nowak ze wspólnej listy w `src/team.js`. W obu sekcjach pozostają Weronika Filus i Piotr Wiśniewski.
+- W sekcji „Poznaj nasz zespół” profile zajmują dwie równe kolumny. Do 640 px wyświetlają się jeden pod drugim.
+- W sekcji „Kontakt” karty są ułożone pionowo w lewej kolumnie pod danymi biura i mapą. Formularz znajduje się po prawej, a przy szerokości do 960 px pod kartami. Dane pozostałych osób i ustawienia formularza nie zmieniły się.
+- Sprawdzono lokalny układ w Edge na dziewięciu szerokościach od 320 do 1440 px. Obie kompilacje, lint i pięć testów projektu zakończyły się powodzeniem.

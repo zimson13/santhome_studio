@@ -131,7 +131,7 @@
 
 /* Zespół i opinie */
 #team, #contact { background: var(--sand) }
-.team-grid { column-gap: 5vw }
+.team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5vw }
 .team-grid article { border-top: 1px solid #c8c0b3; padding-top: 30px }
 .initials {
   width: 76px;
@@ -160,19 +160,19 @@ blockquote { font: 500 clamp(26px, 2.2vw, 40px)/1.25 var(--serif); margin: 18px 
 
 /* Kontakt i stopka */
 .contact-grid { display: grid; grid-template-columns: 4fr 5fr; gap: clamp(32px, 3.4vw, 58px) 8vw }
-.contact-intro, .contact-cards { grid-column: 1 / -1 }
+.contact-intro { grid-column: 1 / -1 }
 .contact-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 32px);
+  gap: 16px;
+  margin-top: 28px;
 }
 .contact-card {
   background: var(--paper);
   border-top: 2px solid var(--accent);
-  padding: clamp(20px, 2.2vw, 38px);
+  padding: 18px clamp(20px, 2.2vw, 32px);
   overflow-wrap: anywhere;
 }
-.contact-card h3 { margin-bottom: 16px }
+.contact-card h3 { margin-bottom: 10px }
 .contact-card a, .contact-card p {
   display: flex;
   align-items: center;
@@ -193,12 +193,11 @@ blockquote { font: 500 clamp(26px, 2.2vw, 40px)/1.25 var(--serif); margin: 18px 
   fill: none;
 }
 .contact-card a:hover { color: var(--accent) }
-.contact-data { padding-block: clamp(24px, 3.5vw, 64px) }
-.contact-data h3 { margin-bottom: 14px }
-.contact-data a { color: var(--accent); font-weight: 600; overflow-wrap: anywhere }
-.contact-data address { margin-top: 24px; line-height: 1.85 }
+.contact-data > h3 { margin-bottom: 12px }
+.contact-data > a { color: var(--accent); font-weight: 600; overflow-wrap: anywhere }
+.contact-data address { margin-top: 16px; line-height: 1.7 }
 .contact-grid a:hover, .map-button:hover, .back:hover, footer nav a:hover { text-decoration: underline; text-underline-offset: 4px }
-.map-button, iframe { margin-top: 30px }
+.map-button, iframe { margin-top: 18px }
 iframe { width: 100%; height: 275px; border: 0 }
 form { background: var(--paper); padding: clamp(24px, 3.5vw, 64px); align-self: start }
 label { display: block; margin-top: 22px; font-size: .86rem; font-weight: 650 }
@@ -226,14 +225,6 @@ footer { background: #282822; color: #e2ded6; font-size: .91rem }
 address { font-style: normal }
 .copyright { border-top: 1px solid #ffffff36; display: flex; justify-content: space-between; align-items: center; padding-block: 18px; font-size: .8rem }
 
-@media (max-width: 1060px) {
-  .contact-cards { grid-template-columns: minmax(0, 1fr) }
-  .contact-card a, .contact-card p { min-height: 42px }
-}
-@media (min-width: 641px) and (max-width: 1060px) {
-  .contact-card { display: grid; grid-template-columns: 2fr 3fr; column-gap: 16px }
-  .contact-card h3 { grid-row: span 2; align-self: center; margin: 0 }
-}
 @media (max-width: 960px) {
   .brand { width: 150px }
   .menu-toggle { width: 44px; height: 44px; display: grid; align-content: center; justify-items: end; gap: 7px }
@@ -258,7 +249,7 @@ address { font-style: normal }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .team-grid { column-gap: 24px }
   .detail article, .contact-grid, #testimonials { grid-template-columns: minmax(0, 1fr) }
-  .contact-data { padding-block: 0 }
+  .contact-card a, .contact-card p { min-height: 42px }
   .quotes { grid-area: auto }
   .footer-grid { grid-template-columns: 1fr 1fr }
   .footer-grid > div:first-child { grid-column: 1 / -1 }

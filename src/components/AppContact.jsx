@@ -39,11 +39,6 @@ export default function Contact() {
           <h2>Kontakt</h2>
           <p>Porozmawiajmy o Twoim projekcie.</p>
         </div>
-        <div className="contact-cards">
-          {teamMembers.map(person => (
-            <ContactCard key={person.id} person={person} officeEmail={officeEmail} />
-          ))}
-        </div>
         <div className="contact-data">
           <h3>Napisz do nas</h3>
           <a href={'mailto:' + officeEmail}>{officeEmail}</a>
@@ -59,6 +54,11 @@ export default function Contact() {
               Pokaż lokalizację w Google Maps
             </button>
           )}
+          <div className="contact-cards">
+            {teamMembers.map(person => (
+              <ContactCard key={person.id} person={person} officeEmail={officeEmail} />
+            ))}
+          </div>
         </div>
         <form action="https://formsubmit.co/matiq2006.zapasowe@gmail.com" method="POST" onSubmit={submit}>
           <h3>Wyślij wiadomość</h3>

@@ -11,14 +11,6 @@ export const teamMembers = [
     description: 'Specjalizuje się w minimalistycznych formach, dbając o idealne proporcje i zrównoważony rozwój.',
   },
   {
-    id: 2,
-    name: 'Anna Nowak',
-    role: 'Architekt Wnętrz',
-    email: null,
-    phone: '+48 444 555 666',
-    description: 'Łączy surowość betonu z ciepłem naturalnego drewna. Tworzy przestrzenie pełne światła.',
-  },
-  {
     id: 3,
     name: 'Piotr Wiśniewski',
     role: 'Inżynier Krajobrazu',
