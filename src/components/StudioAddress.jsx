@@ -1,9 +1,9 @@
 export default function StudioAddress() {
   return (
     <address>
-      Santhome Studio Architektury<br />
-      ul. Przykładowa 12/34<br />
-      00-000 Warszawa
+      Santhome Studio<br />
+      ul. Długa 131<br />
+      38-455 Wrocanka
     </address>
   )
 }
