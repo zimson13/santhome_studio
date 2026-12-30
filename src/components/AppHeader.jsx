@@ -44,7 +44,7 @@ export default function AppHeader() {
     <header className="top" ref={header} onKeyDown={onKeyDown}>
       <div className="wrap header-inner">
         <Link to="/" onClick={close} className="brand">
-          <img src="/LOGO.png" width="908" height="275" alt="Santhome Studio – strona główna" />
+          <img src={import.meta.env.BASE_URL + 'LOGO.png'} width="908" height="275" alt="Santhome Studio – strona główna" />
         </Link>
         <button className="menu-toggle" ref={menuButton} aria-controls="navigation" aria-expanded={menu}
           aria-label={menu ? 'Zamknij menu' : 'Otwórz menu'} onClick={() => menu ? close() : setMenu(true)}>

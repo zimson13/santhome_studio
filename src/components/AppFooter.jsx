@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <Link to="/"><img src="/LOGO.png" alt="Santhome Studio" width="908" height="275" /></Link>
+            <Link to="/"><img src={import.meta.env.BASE_URL + 'LOGO.png'} alt="Santhome Studio" width="908" height="275" /></Link>
             <p>Tworzymy nowoczesną architekturę i przestrzenie, które oddychają.
               Minimalizm, światło i harmonia z naturą to nasze główne inspiracje projektowe.</p>
           </div>

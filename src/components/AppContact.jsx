@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useHref } from 'react-router-dom'
 import Arrow from './Arrow'
 
 const teamContacts = [
@@ -7,6 +8,7 @@ const teamContacts = [
 ];
 
 export default function Contact() {
+  const returnUrl = new URL(useHref('/#contact'), window.location.href).href
   const [sending, setSending] = useState(false)
   const [showMap, setShowMap] = useState(false)
 
@@ -63,7 +65,7 @@ export default function Contact() {
           <input type="hidden" name="_subject" value="Nowa wiadomość ze strony Santhome Studio!" />
           <input type="hidden" name="_captcha" value="true" />
           <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
-          <input type="hidden" name="_next" value={window.location.origin + '/#contact'} />
+          <input type="hidden" name="_next" value={returnUrl} />
           <label>Imię i nazwisko
             <input name="name" autoComplete="name" placeholder="Jan Kowalski" required pattern=".*\S.*" maxLength={100} />
           </label>

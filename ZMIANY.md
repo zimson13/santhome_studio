@@ -47,4 +47,13 @@ W katalogu `santhome_studio` uruchom `npm run dev` i otwórz [localhost:5173](ht
 1. Potwierdź odbiorcę FormSubmit w `src/components/AppContact.jsx`. Ustawiono tam dotychczasowy adres Gmail, a na stronie widnieje `biuro@santhomestudio.pl`. Adres w akcji formularza jest publiczny. Nie wysyłano próbnej wiadomości ani nie potwierdzono aktywacji skrzynki i przekierowania po wysyłce.
 2. Zweryfikuj dane zespołu, opinie, telefony, przykładowy adres w Warszawie oraz lokalizację na mapie. Współrzędne osadzonej mapy nie odpowiadają adresowi w stopce. Uzupełnij docelowe linki do profili i dokumentów.
 3. W Sanity widoczne są „Serce domu” i trzy wpisy testowe w kategorii „Wnętrze”. Pozostałe kategorie są puste. O publikacji wpisów decydujesz w Sanity Studio.
-4. Projekt zakłada działanie w katalogu głównym domeny. Przed wdrożeniem sprawdź konfigurację hostingu, w tym odświeżanie adresów `/project/…` i nagłówki HTTP. W repozytorium pozostaje starszy skrypt GitHub Pages. Nie uruchamiano wdrożenia.
+4. Przy wdrożeniu pod własną domeną sprawdź konfigurację hostingu, w tym odświeżanie adresów `/project/…` i nagłówki HTTP.
+
+## Aktualizacja po publikacji na GitHub Pages
+
+GitHub Pages udostępnia stronę w katalogu [santhome_studio](https://zimson13.github.io/santhome_studio/). Wcześniejsza kompilacja odwoływała się do skryptu, arkusza stylów i ikony w katalogu głównym domeny. Zwracały tam 404, więc przeglądarka nie uruchamiała Reacta. Poprawiono też pisownię nazwy repozytorium w polu `homepage`.
+
+- `npm run deploy` automatycznie wykonuje `npm run build:pages` i publikuje zawartość `dist-pages` na gałęzi `gh-pages`. Ścieżka bazowa pochodzi z pola `homepage` w `package.json`. Samo wysłanie kodu na `main` nie uruchamia tego skryptu.
+- Aby obejrzeć tę wersję lokalnie, zatrzymaj poprzedni serwer na porcie 5173, uruchom `npm run build:pages` oraz `npm run preview:pages` i otwórz [podgląd Pages](http://localhost:5173/santhome_studio/).
+- Dla GitHub Pages trasy projektów mają postać `/santhome_studio/#/project/…`. Odświeżenie otwiera plik główny aplikacji. Logo, ikona i powrót z formularza korzystają z właściwego katalogu. GitHub Pages nie korzysta z apache'owego pliku `.htaccess`.
+- `npm run build` nadal przygotowuje `dist` dla głównego katalogu własnej domeny z adresami `/project/…`.

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom'
 import AppHeader from './components/AppHeader'
 import AppHero from './components/AppHero'
 import AppProjects from './components/AppProjects'
@@ -48,10 +48,13 @@ function HomePage() {
   )
 }
 
+// GitHub Pages obsługuje statyczne pliki, więc trasę projektu zapisujemy po #.
+const Router = import.meta.env.MODE === 'github' ? HashRouter : BrowserRouter
+
 function App() {
   return (
-    <BrowserRouter>
-      <a href="#main" className="skip">Przejdź do treści</a>
+    <Router>
+      <button className="skip" onClick={() => document.getElementById('main').focus()}>Przejdź do treści</button>
       <AppHeader />
       <main id="main" tabIndex={-1}>
         <Routes>
@@ -61,7 +64,7 @@ function App() {
         </Routes>
       </main>
       <AppFooter />
-    </BrowserRouter>
+    </Router>
   )
 }
 
